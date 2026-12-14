@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.common",
     "apps.tenancy",
     "apps.accounts",
+    "apps.catalog",
     "apps.webadmin",
 ]
 

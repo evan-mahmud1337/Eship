@@ -7,9 +7,11 @@ from django.utils.translation import gettext as _
 
 from apps.accounts import services
 from apps.accounts.models import Role, User
+from apps.catalog import services as catalog_services
+from apps.catalog.models import Principal
 
 from .decorators import management_view
-from .forms import LoginForm, StaffForm
+from .forms import LoginForm, PrincipalForm, StaffForm
 
 
 class LoginView(auth_views.LoginView):
@@ -25,6 +27,7 @@ def home(request):
         "nav": "home",
         "staff_count": staff.count(),
         "sr_count": staff.filter(role=Role.SR).count(),
+        "company_count": Principal.objects.filter(is_active=True).count(),
     })
 
 
@@ -80,3 +83,46 @@ def staff_set_active(request, pk):
     if error:
         messages.error(request, error)
     return redirect("web:staff")
+
+
+# --- Companies (principals) -------------------------------------------------------
+
+@management_view
+def company_list(request):
+    companies = Principal.objects.order_by("-is_active", "name")
+    return render(request, "webadmin/company_list.html", {"companies": companies, "nav": "companies"})
+
+
+@management_view
+def company_create(request):
+    form = PrincipalForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        company = form.save()
+        messages.success(request, _("%(name)s has been added.") % {"name": company.name})
+        return redirect("web:companies")
+    return render(request, "webadmin/company_form.html", {"form": form, "is_new": True, "nav": "companies"})
+
+
+@management_view
+def company_edit(request, pk):
+    company = get_object_or_404(Principal.objects, pk=pk)
+    form = PrincipalForm(request.POST or None, instance=company)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, _("Changes saved."))
+        return redirect("web:companies")
+    return render(request, "webadmin/company_form.html",
+                  {"form": form, "is_new": False, "target": company, "nav": "companies"})
+
+
+@management_view
+def company_set_active(request, pk):
+    """POST active=1|0. With HTMX, returns the updated table row; otherwise redirects."""
+    if request.method != "POST":
+        return HttpResponseNotAllowed(["POST"])
+    company = get_object_or_404(Principal.objects, pk=pk)
+    catalog_services.save_principal(name=company.name, is_active=request.POST.get("active") == "1",
+                                    instance=company)
+    if request.headers.get("HX-Request"):
+        return render(request, "webadmin/_company_row.html", {"c": company})
+    return redirect("web:companies")

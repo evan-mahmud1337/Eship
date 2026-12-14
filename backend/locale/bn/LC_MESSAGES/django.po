@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: distributor-dms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 19:44+0600\n"
+"POT-Creation-Date: 2026-12-14 20:02+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,7 +57,8 @@ msgstr "ব্যবহারকারীকে অবশ্যই কোনো 
 msgid "mobile number"
 msgstr "মোবাইল নম্বর"
 
-#: apps/accounts/models.py:47 apps/tenancy/models.py:10
+#: apps/accounts/models.py:47 apps/catalog/models.py:14
+#: apps/tenancy/models.py:10
 msgid "name"
 msgstr "নাম"
 
@@ -65,7 +66,8 @@ msgstr "নাম"
 msgid "role"
 msgstr "ভূমিকা"
 
-#: apps/accounts/models.py:53 apps/tenancy/models.py:11
+#: apps/accounts/models.py:53 apps/catalog/models.py:15
+#: apps/tenancy/models.py:11
 msgid "active"
 msgstr "সক্রিয়"
 
@@ -81,7 +83,7 @@ msgstr "ব্যবহারকারীগণ"
 msgid "Enter a valid mobile number."
 msgstr "সঠিক মোবাইল নম্বর দিন।"
 
-#: apps/accounts/serializers.py:28 apps/webadmin/forms.py:18
+#: apps/accounts/serializers.py:28 apps/webadmin/forms.py:19
 msgid "Incorrect mobile number or password."
 msgstr "মোবাইল নম্বর বা পাসওয়ার্ড ভুল।"
 
@@ -126,6 +128,22 @@ msgstr "এই পাসওয়ার্ড সহজে অনুমান �
 msgid "Do not use a commonly used password."
 msgstr "বহুল ব্যবহৃত পাসওয়ার্ড ব্যবহার করবেন না।"
 
+#: apps/catalog/models.py:18
+msgid "company"
+msgstr "কোম্পানি"
+
+#: apps/catalog/models.py:19
+msgid "companies"
+msgstr "কোম্পানিসমূহ"
+
+#: apps/catalog/services.py:15
+msgid "Enter the company name."
+msgstr "কোম্পানির নাম দিন।"
+
+#: apps/catalog/services.py:20
+msgid "A company with this name already exists."
+msgstr "এই নামে একটি কোম্পানি আগে থেকেই আছে।"
+
 #: apps/tenancy/models.py:16
 msgid "distributor"
 msgstr "পরিবেশক"
@@ -138,70 +156,83 @@ msgstr "পরিবেশকগণ"
 msgid "You no longer have access to the office panel."
 msgstr "অফিস প্যানেলে আপনার আর প্রবেশাধিকার নেই।"
 
-#: apps/webadmin/forms.py:13 apps/webadmin/forms.py:33
+#: apps/webadmin/forms.py:14 apps/webadmin/forms.py:34
 #: apps/webadmin/templates/webadmin/_staff_row.html:3
 #: apps/webadmin/templates/webadmin/staff_list.html:10
 msgid "Mobile number"
 msgstr "মোবাইল নম্বর"
 
-#: apps/webadmin/forms.py:19
+#: apps/webadmin/forms.py:20
 msgid "This account is disabled."
 msgstr "এই অ্যাকাউন্টটি বন্ধ আছে।"
 
-#: apps/webadmin/forms.py:25
+#: apps/webadmin/forms.py:26
 msgid "This account cannot use the office panel."
 msgstr "এই অ্যাকাউন্ট দিয়ে অফিস প্যানেল ব্যবহার করা যাবে না।"
 
-#: apps/webadmin/forms.py:27
+#: apps/webadmin/forms.py:28
 msgid "SRs and delivery staff use the mobile app, not the office panel."
 msgstr "এসআর ও ডেলিভারি কর্মীরা অফিস প্যানেল নয়, মোবাইল অ্যাপ ব্যবহার করবেন।"
 
-#: apps/webadmin/forms.py:32 apps/webadmin/templates/webadmin/_staff_row.html:2
+#: apps/webadmin/forms.py:33 apps/webadmin/templates/webadmin/_staff_row.html:2
 #: apps/webadmin/templates/webadmin/staff_list.html:10
 msgid "Name"
 msgstr "নাম"
 
-#: apps/webadmin/forms.py:35 apps/webadmin/templates/webadmin/_staff_row.html:4
+#: apps/webadmin/forms.py:36 apps/webadmin/templates/webadmin/_staff_row.html:4
 #: apps/webadmin/templates/webadmin/staff_list.html:10
 msgid "Role"
 msgstr "ভূমিকা"
 
-#: apps/webadmin/forms.py:36
+#: apps/webadmin/forms.py:37
 msgid "Password"
 msgstr "পাসওয়ার্ড"
 
-#: apps/webadmin/forms.py:48
+#: apps/webadmin/forms.py:49
 msgid "Leave empty to keep the current password."
 msgstr "বর্তমান পাসওয়ার্ড রাখতে খালি রাখুন।"
 
-#: apps/webadmin/templates/webadmin/_staff_row.html:2
-msgid "you"
-msgstr "আপনি"
+#: apps/webadmin/forms.py:83
+#: apps/webadmin/templates/webadmin/_company_row.html:2
+#: apps/webadmin/templates/webadmin/company_list.html:11
+msgid "Company name"
+msgstr "কোম্পানির নাম"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:3
 #: apps/webadmin/templates/webadmin/_staff_row.html:5
+#: apps/webadmin/templates/webadmin/company_list.html:11
 #: apps/webadmin/templates/webadmin/staff_list.html:10
 msgid "Status"
 msgstr "অবস্থা"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:3
 #: apps/webadmin/templates/webadmin/_staff_row.html:5
 msgid "Active"
 msgstr "সক্রিয়"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:3
 #: apps/webadmin/templates/webadmin/_staff_row.html:5
 msgid "Inactive"
 msgstr "নিষ্ক্রিয়"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:5
 #: apps/webadmin/templates/webadmin/_staff_row.html:9
 msgid "Edit"
 msgstr "সম্পাদনা"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:8
 #: apps/webadmin/templates/webadmin/_staff_row.html:13
 msgid "Deactivate"
 msgstr "বন্ধ করুন"
 
+#: apps/webadmin/templates/webadmin/_company_row.html:9
 #: apps/webadmin/templates/webadmin/_staff_row.html:14
 msgid "Activate"
 msgstr "চালু করুন"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:2
+msgid "you"
+msgstr "আপনি"
 
 #: apps/webadmin/templates/webadmin/base.html:7
 #: apps/webadmin/templates/webadmin/login.html:7
@@ -218,15 +249,63 @@ msgid "Home"
 msgstr "হোম"
 
 #: apps/webadmin/templates/webadmin/base.html:19
+#: apps/webadmin/templates/webadmin/company_form.html:4
+#: apps/webadmin/templates/webadmin/company_list.html:2
+#: apps/webadmin/templates/webadmin/company_list.html:5
+msgid "Companies"
+msgstr "কোম্পানি"
+
+#: apps/webadmin/templates/webadmin/base.html:20
 #: apps/webadmin/templates/webadmin/staff_form.html:4
 #: apps/webadmin/templates/webadmin/staff_list.html:2
 #: apps/webadmin/templates/webadmin/staff_list.html:5
 msgid "Staff"
 msgstr "স্টাফ"
 
-#: apps/webadmin/templates/webadmin/base.html:24
+#: apps/webadmin/templates/webadmin/base.html:25
 msgid "Log out"
 msgstr "লগআউট"
+
+#: apps/webadmin/templates/webadmin/company_form.html:2
+#: apps/webadmin/templates/webadmin/company_form.html:5
+#: apps/webadmin/templates/webadmin/company_list.html:6
+#: apps/webadmin/templates/webadmin/home.html:13
+msgid "Add company"
+msgstr "কোম্পানি যোগ করুন"
+
+#: apps/webadmin/templates/webadmin/company_form.html:2
+msgid "Edit company"
+msgstr "কোম্পানি সম্পাদনা"
+
+#: apps/webadmin/templates/webadmin/company_form.html:9
+msgid "This company is inactive. Activate it from the company list."
+msgstr "এই কোম্পানিটি নিষ্ক্রিয়। কোম্পানির তালিকা থেকে চালু করুন।"
+
+#: apps/webadmin/templates/webadmin/company_form.html:11
+#: apps/webadmin/templates/webadmin/staff_form.html:10
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: apps/webadmin/templates/webadmin/company_form.html:11
+#: apps/webadmin/templates/webadmin/staff_form.html:10
+msgid "Save"
+msgstr "সংরক্ষণ"
+
+#: apps/webadmin/templates/webadmin/company_form.html:12
+#: apps/webadmin/templates/webadmin/staff_form.html:11
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: apps/webadmin/templates/webadmin/company_list.html:8
+msgid ""
+"The companies whose products you sell. Stock and dues are kept separately "
+"for each company."
+msgstr ""
+"যেসব কোম্পানির পণ্য আপনি বিক্রি করেন। প্রতিটি কোম্পানির স্টক ও দেনা আলাদা রাখা হয়।"
+
+#: apps/webadmin/templates/webadmin/company_list.html:14
+msgid "No companies yet. Add the first one."
+msgstr "এখনো কোনো কোম্পানি নেই। প্রথমটি যোগ করুন।"
 
 #: apps/webadmin/templates/webadmin/home.html:4
 #, python-format
@@ -234,18 +313,31 @@ msgid "Welcome, %(name)s"
 msgstr "স্বাগতম, %(name)s"
 
 #: apps/webadmin/templates/webadmin/home.html:6
+
+msgid "Active companies"
+msgstr "সক্রিয় কোম্পানি"
+
+#: apps/webadmin/templates/webadmin/home.html:7
 msgid "Active staff"
 msgstr "সক্রিয় স্টাফ"
 
-#: apps/webadmin/templates/webadmin/home.html:7
+#: apps/webadmin/templates/webadmin/home.html:8
 msgid "Active SRs"
 msgstr "সক্রিয় এসআর"
 
-#: apps/webadmin/templates/webadmin/home.html:11
+#: apps/webadmin/templates/webadmin/home.html:12
+msgid ""
+"Start by adding the companies whose products you sell. Stock and dues are "
+"kept separately for each company."
+msgstr ""
+"যেসব কোম্পানির পণ্য বিক্রি করেন, প্রথমে সেগুলো যোগ করুন। প্রতিটি কোম্পানির স্টক ও "
+"দেনা আলাদা রাখা হয়।"
+
+#: apps/webadmin/templates/webadmin/home.html:17
 msgid "Add your first SR so they can log in to the mobile app and book orders."
 msgstr "প্রথম এসআর যোগ করুন, যাতে তিনি মোবাইল অ্যাপে লগইন করে অর্ডার নিতে পারেন।"
 
-#: apps/webadmin/templates/webadmin/home.html:12
+#: apps/webadmin/templates/webadmin/home.html:18
 #: apps/webadmin/templates/webadmin/staff_form.html:2
 #: apps/webadmin/templates/webadmin/staff_form.html:5
 #: apps/webadmin/templates/webadmin/staff_list.html:6
@@ -265,35 +357,28 @@ msgstr "মালিক ও অ্যাডমিনদের জন্য। �
 msgid "Edit staff"
 msgstr "স্টাফ সম্পাদনা"
 
-#: apps/webadmin/templates/webadmin/staff_form.html:10
-msgid "Add"
-msgstr "যোগ করুন"
-
-#: apps/webadmin/templates/webadmin/staff_form.html:10
-msgid "Save"
-msgstr "সংরক্ষণ"
-
-#: apps/webadmin/templates/webadmin/staff_form.html:11
-msgid "Cancel"
-msgstr "বাতিল"
-
 #: apps/webadmin/templates/webadmin/staff_list.html:13
 msgid "No staff yet."
 msgstr "এখনো কোনো স্টাফ নেই।"
 
-#: apps/webadmin/views.py:42
+#: apps/webadmin/views.py:45
 #, python-format
 msgid "%(name)s has been added. They can now log in with their mobile number."
 msgstr "%(name)s যোগ হয়েছেন। এখন তিনি মোবাইল নম্বর দিয়ে লগইন করতে পারবেন।"
 
-#: apps/webadmin/views.py:59
+#: apps/webadmin/views.py:62 apps/webadmin/views.py:112
 msgid "Changes saved."
 msgstr "পরিবর্তন সংরক্ষিত হয়েছে।"
 
-#: config/settings.py:100
+#: apps/webadmin/views.py:101
+#, python-format
+msgid "%(name)s has been added."
+msgstr "%(name)s যোগ হয়েছে।"
+
+#: config/settings.py:101
 msgid "Bengali"
 msgstr "বাংলা"
 
-#: config/settings.py:100
+#: config/settings.py:101
 msgid "English"
 msgstr "ইংরেজি"

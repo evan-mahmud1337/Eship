@@ -14,7 +14,7 @@ See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the slice-by-slice build order.
 
 ## Status
 
-Phase 0 (foundations) and slice **S1 (login and role home)** are done. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
+Phase 0 (foundations) and slices **S1 (login and role home)** and **S2 (companies)** are done. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
 
 ### What exists
 
@@ -50,7 +50,7 @@ pytest
 
 See [deploy/cpanel.md](deploy/cpanel.md).
 
-## API (Phase 0)
+## API
 
 | Method | Path | Who |
 |---|---|---|
@@ -59,6 +59,7 @@ See [deploy/cpanel.md](deploy/cpanel.md).
 | GET | `/api/me/` | any tenant user |
 | GET/POST/PATCH | `/api/users/` | OWNER, ADMIN |
 | GET | `/api/health/` | anyone |
+| GET/POST/PATCH | `/api/principals/` (companies; no delete, deactivate with `is_active`) | OWNER, ADMIN |
 
 ## Web admin (office panel)
 
@@ -68,6 +69,7 @@ Django templates + HTMX in `backend/apps/webadmin`, served at the site root. Onl
 |---|---|
 | `/login/` | Login with mobile number + password |
 | `/` | Home: active staff and SR counts |
+| `/companies/` | Companies; add, edit, activate/deactivate in place |
 | `/staff/` | Staff list; activate/deactivate in place (HTMX) |
 | `/staff/new/`, `/staff/<id>/edit/` | Add or edit staff |
 

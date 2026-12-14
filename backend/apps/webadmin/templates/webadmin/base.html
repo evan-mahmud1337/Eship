@@ -16,6 +16,7 @@
   <a class="brand" href="{% url 'web:home' %}">{{ request.user.tenant.name }}</a>
   <nav class="nav">
     <a href="{% url 'web:home' %}" {% if nav == "home" %}aria-current="page"{% endif %}>{% translate "Home" %}</a>
+    <a href="{% url 'web:companies' %}" {% if nav == "companies" %}aria-current="page"{% endif %}>{% translate "Companies" %}</a>
     <a href="{% url 'web:staff' %}" {% if nav == "staff" %}aria-current="page"{% endif %}>{% translate "Staff" %}</a>
   </nav>
   <div class="me">

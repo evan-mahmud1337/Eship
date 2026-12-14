@@ -50,7 +50,7 @@ One Flutter app. Login resolves **TENANT + ROLE**; role decides which panel open
 - `User(id, tenant_id, phone, name, role)` — phone-based login.
 
 **Catalog (per principal)**
-- `Principal(id, tenant_id, name)` — a company the distributor carries.
+- `Principal(id, tenant_id, name, is_active)` — a company the distributor carries. Name unique per tenant (case-insensitive). Never deleted, only deactivated (stock and ledgers reference it).
 - `Product(id, tenant_id, principal_id, name, unit, pack_size, …)`.
 - `Price(id, product_id, price, valid_from, tier?)` — current + history.
 

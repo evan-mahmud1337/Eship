@@ -3,10 +3,16 @@
 {% block content %}
 <h1>{% blocktranslate with name=request.user.name %}Welcome, {{ name }}{% endblocktranslate %}</h1>
 <div class="stats">
+  <a class="stat" href="{% url 'web:companies' %}"><b>{{ company_count }}</b><span>{% translate "Active companies" %}</span></a>
   <a class="stat" href="{% url 'web:staff' %}"><b>{{ staff_count }}</b><span>{% translate "Active staff" %}</span></a>
   <a class="stat" href="{% url 'web:staff' %}"><b>{{ sr_count }}</b><span>{% translate "Active SRs" %}</span></a>
 </div>
-{% if sr_count == 0 %}
+{% if company_count == 0 %}
+<div class="callout">
+  <p>{% translate "Start by adding the companies whose products you sell. Stock and dues are kept separately for each company." %}</p>
+  <a class="btn primary" href="{% url 'web:company-new' %}">{% translate "Add company" %}</a>
+</div>
+{% elif sr_count == 0 %}
 <div class="callout">
   <p>{% translate "Add your first SR so they can log in to the mobile app and book orders." %}</p>
   <a class="btn primary" href="{% url 'web:staff-new' %}">{% translate "Add staff" %}</a>

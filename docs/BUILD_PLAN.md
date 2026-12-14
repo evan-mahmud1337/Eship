@@ -18,7 +18,7 @@ We build **one feature at a time, end to end**: backend (models, API, permission
   - Mobile: Flutter project, Bengali/English i18n, login screen, secure token storage with auto-refresh, routing by role to an SR home or owner home.
   - Done when: the owner logs in on the web and adds an SR, and that SR logs into the app and lands on the SR home, in Bengali.
 
-- [ ] **S2 · Companies (কোম্পানি / principals)**
+- [x] **S2 · Companies (কোম্পানি / principals)**: done. A company is never deleted (ledgers will point at it), only deactivated.
   - Backend: `Principal` model + CRUD API (management only).
   - Web: company list, add/edit.
   - Mobile: —.

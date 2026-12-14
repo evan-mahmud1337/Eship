@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts import services
+from apps.catalog import services as catalog_services
 from apps.accounts.models import MANAGEMENT_ROLES, User
 
 
@@ -76,3 +77,25 @@ class StaffForm(forms.Form):
             user.set_password(d["password"])
         user.save()
         return user
+
+
+class PrincipalForm(forms.Form):
+    name = forms.CharField(label=_("Company name"), max_length=150,
+                           widget=forms.TextInput(attrs={"autofocus": True}))
+
+    def __init__(self, *args, instance=None, **kwargs):
+        self.instance = instance
+        if instance is not None:
+            kwargs.setdefault("initial", {"name": instance.name})
+        super().__init__(*args, **kwargs)
+
+    def clean_name(self):
+        return catalog_services.clean_principal_name(self.cleaned_data["name"],
+                                                     exclude_pk=getattr(self.instance, "pk", None))
+
+    def save(self):
+        return catalog_services.save_principal(
+            name=self.cleaned_data["name"],
+            is_active=True if self.instance is None else self.instance.is_active,
+            instance=self.instance,
+        )

@@ -1,0 +1,15 @@
+{% extends "webadmin/base.html" %}{% load i18n %}
+{% block title %}{% if is_new %}{% translate "Add company" %}{% else %}{% translate "Edit company" %}{% endif %}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{% url 'web:companies' %}">← {% translate "Companies" %}</a></p>
+<h1>{% if is_new %}{% translate "Add company" %}{% else %}{{ target.name }}{% endif %}</h1>
+<form class="card form" method="post" novalidate>
+  {% csrf_token %}
+  {% for field in form %}{% include "webadmin/_field.html" %}{% endfor %}
+  {% if not is_new and not target.is_active %}<p class="muted">{% translate "This company is inactive. Activate it from the company list." %}</p>{% endif %}
+  <div class="row">
+    <button class="btn primary" type="submit">{% if is_new %}{% translate "Add" %}{% else %}{% translate "Save" %}{% endif %}</button>
+    <a class="btn" href="{% url 'web:companies' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}
