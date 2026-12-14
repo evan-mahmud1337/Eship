@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: distributor-dms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 19:26+0600\n"
+"POT-Creation-Date: 2026-12-14 19:44+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,21 +81,50 @@ msgstr "ব্যবহারকারীগণ"
 msgid "Enter a valid mobile number."
 msgstr "সঠিক মোবাইল নম্বর দিন।"
 
-#: apps/accounts/serializers.py:27
+#: apps/accounts/serializers.py:28 apps/webadmin/forms.py:18
 msgid "Incorrect mobile number or password."
 msgstr "মোবাইল নম্বর বা পাসওয়ার্ড ভুল।"
 
-#: apps/accounts/serializers.py:65
+#: apps/accounts/serializers.py:88
+msgid "This field is required."
+msgstr "এই তথ্যটি দিতে হবে।"
+
+#: apps/accounts/services.py:24
 msgid "This mobile number is already registered."
 msgstr "এই মোবাইল নম্বরটি আগেই নিবন্ধিত।"
 
-#: apps/accounts/serializers.py:72
+#: apps/accounts/services.py:31
 msgid "Only the owner can assign the owner role."
 msgstr "শুধু মালিকই অন্য কাউকে মালিকের ভূমিকা দিতে পারেন।"
 
-#: apps/accounts/serializers.py:84
-msgid "This field is required."
-msgstr "এই তথ্যটি দিতে হবে।"
+#: apps/accounts/services.py:33
+msgid "You cannot change your own role."
+msgstr "আপনি নিজের ভূমিকা বদলাতে পারবেন না।"
+
+#: apps/accounts/services.py:38
+msgid "Not found."
+msgstr "পাওয়া যায়নি।"
+
+#: apps/accounts/services.py:40
+msgid "Only the owner can change the owner's account."
+msgstr "মালিকের অ্যাকাউন্ট শুধু মালিকই বদলাতে পারেন।"
+
+#: apps/accounts/services.py:46
+msgid "You cannot deactivate your own account."
+msgstr "আপনি নিজের অ্যাকাউন্ট বন্ধ করতে পারবেন না।"
+
+#: apps/accounts/validators.py:10 apps/accounts/validators.py:14
+#, python-format
+msgid "Password must be at least %(min_length)d characters."
+msgstr "পাসওয়ার্ড কমপক্ষে %(min_length)d অক্ষরের হতে হবে।"
+
+#: apps/accounts/validators.py:22
+msgid "This password is too easy to guess. Choose another."
+msgstr "এই পাসওয়ার্ড সহজে অনুমান করা যায়। অন্য একটি দিন।"
+
+#: apps/accounts/validators.py:26
+msgid "Do not use a commonly used password."
+msgstr "বহুল ব্যবহৃত পাসওয়ার্ড ব্যবহার করবেন না।"
 
 #: apps/tenancy/models.py:16
 msgid "distributor"
@@ -105,10 +134,166 @@ msgstr "পরিবেশক"
 msgid "distributors"
 msgstr "পরিবেশকগণ"
 
-#: config/settings.py:86
+#: apps/webadmin/decorators.py:27
+msgid "You no longer have access to the office panel."
+msgstr "অফিস প্যানেলে আপনার আর প্রবেশাধিকার নেই।"
+
+#: apps/webadmin/forms.py:13 apps/webadmin/forms.py:33
+#: apps/webadmin/templates/webadmin/_staff_row.html:3
+#: apps/webadmin/templates/webadmin/staff_list.html:10
+msgid "Mobile number"
+msgstr "মোবাইল নম্বর"
+
+#: apps/webadmin/forms.py:19
+msgid "This account is disabled."
+msgstr "এই অ্যাকাউন্টটি বন্ধ আছে।"
+
+#: apps/webadmin/forms.py:25
+msgid "This account cannot use the office panel."
+msgstr "এই অ্যাকাউন্ট দিয়ে অফিস প্যানেল ব্যবহার করা যাবে না।"
+
+#: apps/webadmin/forms.py:27
+msgid "SRs and delivery staff use the mobile app, not the office panel."
+msgstr "এসআর ও ডেলিভারি কর্মীরা অফিস প্যানেল নয়, মোবাইল অ্যাপ ব্যবহার করবেন।"
+
+#: apps/webadmin/forms.py:32 apps/webadmin/templates/webadmin/_staff_row.html:2
+#: apps/webadmin/templates/webadmin/staff_list.html:10
+msgid "Name"
+msgstr "নাম"
+
+#: apps/webadmin/forms.py:35 apps/webadmin/templates/webadmin/_staff_row.html:4
+#: apps/webadmin/templates/webadmin/staff_list.html:10
+msgid "Role"
+msgstr "ভূমিকা"
+
+#: apps/webadmin/forms.py:36
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: apps/webadmin/forms.py:48
+msgid "Leave empty to keep the current password."
+msgstr "বর্তমান পাসওয়ার্ড রাখতে খালি রাখুন।"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:2
+msgid "you"
+msgstr "আপনি"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:5
+#: apps/webadmin/templates/webadmin/staff_list.html:10
+msgid "Status"
+msgstr "অবস্থা"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:5
+msgid "Active"
+msgstr "সক্রিয়"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:5
+msgid "Inactive"
+msgstr "নিষ্ক্রিয়"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:9
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:13
+msgid "Deactivate"
+msgstr "বন্ধ করুন"
+
+#: apps/webadmin/templates/webadmin/_staff_row.html:14
+msgid "Activate"
+msgstr "চালু করুন"
+
+#: apps/webadmin/templates/webadmin/base.html:7
+#: apps/webadmin/templates/webadmin/login.html:7
+msgid "Office panel"
+msgstr "অফিস প্যানেল"
+
+#: apps/webadmin/templates/webadmin/base.html:7
+msgid "Distributor DMS"
+msgstr "পরিবেশক ডিএমএস"
+
+#: apps/webadmin/templates/webadmin/base.html:18
+#: apps/webadmin/templates/webadmin/home.html:2
+msgid "Home"
+msgstr "হোম"
+
+#: apps/webadmin/templates/webadmin/base.html:19
+#: apps/webadmin/templates/webadmin/staff_form.html:4
+#: apps/webadmin/templates/webadmin/staff_list.html:2
+#: apps/webadmin/templates/webadmin/staff_list.html:5
+msgid "Staff"
+msgstr "স্টাফ"
+
+#: apps/webadmin/templates/webadmin/base.html:24
+msgid "Log out"
+msgstr "লগআউট"
+
+#: apps/webadmin/templates/webadmin/home.html:4
+#, python-format
+msgid "Welcome, %(name)s"
+msgstr "স্বাগতম, %(name)s"
+
+#: apps/webadmin/templates/webadmin/home.html:6
+msgid "Active staff"
+msgstr "সক্রিয় স্টাফ"
+
+#: apps/webadmin/templates/webadmin/home.html:7
+msgid "Active SRs"
+msgstr "সক্রিয় এসআর"
+
+#: apps/webadmin/templates/webadmin/home.html:11
+msgid "Add your first SR so they can log in to the mobile app and book orders."
+msgstr "প্রথম এসআর যোগ করুন, যাতে তিনি মোবাইল অ্যাপে লগইন করে অর্ডার নিতে পারেন।"
+
+#: apps/webadmin/templates/webadmin/home.html:12
+#: apps/webadmin/templates/webadmin/staff_form.html:2
+#: apps/webadmin/templates/webadmin/staff_form.html:5
+#: apps/webadmin/templates/webadmin/staff_list.html:6
+msgid "Add staff"
+msgstr "স্টাফ যোগ করুন"
+
+#: apps/webadmin/templates/webadmin/login.html:2
+#: apps/webadmin/templates/webadmin/login.html:18
+msgid "Log in"
+msgstr "লগইন"
+
+#: apps/webadmin/templates/webadmin/login.html:10
+msgid "For owners and admins. SRs use the mobile app."
+msgstr "মালিক ও অ্যাডমিনদের জন্য। এসআর-রা মোবাইল অ্যাপ ব্যবহার করবেন।"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:2
+msgid "Edit staff"
+msgstr "স্টাফ সম্পাদনা"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:10
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:10
+msgid "Save"
+msgstr "সংরক্ষণ"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:11
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: apps/webadmin/templates/webadmin/staff_list.html:13
+msgid "No staff yet."
+msgstr "এখনো কোনো স্টাফ নেই।"
+
+#: apps/webadmin/views.py:42
+#, python-format
+msgid "%(name)s has been added. They can now log in with their mobile number."
+msgstr "%(name)s যোগ হয়েছেন। এখন তিনি মোবাইল নম্বর দিয়ে লগইন করতে পারবেন।"
+
+#: apps/webadmin/views.py:59
+msgid "Changes saved."
+msgstr "পরিবর্তন সংরক্ষিত হয়েছে।"
+
+#: config/settings.py:100
 msgid "Bengali"
 msgstr "বাংলা"
 
-#: config/settings.py:86
+#: config/settings.py:100
 msgid "English"
 msgstr "ইংরেজি"

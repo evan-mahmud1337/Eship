@@ -12,7 +12,7 @@ We build **one feature at a time, end to end**: backend (models, API, permission
 
 ## Phase 1: MVP (the wedge)
 
-- [ ] **S1 · Login and role home (লগইন)**
+- [x] **S1 · Login and role home (লগইন)**: built and tested. Still to do: try it on a real Android phone against the cPanel deployment.
   - Backend: session login for the web admin, which also sets the tenant context; staff (SR) management API is already there.
   - Web: Bengali login page, the admin layout (menu, header with the distributor name), staff list and add/deactivate SR.
   - Mobile: Flutter project, Bengali/English i18n, login screen, secure token storage with auto-refresh, routing by role to an SR home or owner home.

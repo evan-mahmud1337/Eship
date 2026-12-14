@@ -1,0 +1,19 @@
+{% load i18n %}<tr id="staff-{{ u.pk }}" class="{% if not u.is_active %}inactive{% endif %}">
+  <td data-l="{% translate 'Name' %}">{{ u.name }}{% if u.pk == request.user.pk %} <small class="muted">({% translate "you" %})</small>{% endif %}</td>
+  <td data-l="{% translate 'Mobile number' %}">{{ u.phone_local }}</td>
+  <td data-l="{% translate 'Role' %}">{{ u.get_role_display }}</td>
+  <td data-l="{% translate 'Status' %}">{% if u.is_active %}<span class="pill on">{% translate "Active" %}</span>{% else %}<span class="pill off">{% translate "Inactive" %}</span>{% endif %}
+    {% if row_error %}<small class="err">{{ row_error }}</small>{% endif %}</td>
+  <td><div class="actions">
+    {% if u.role != "OWNER" or request.user.role == "OWNER" %}
+      <a class="btn small" href="{% url 'web:staff-edit' u.pk %}">{% translate "Edit" %}</a>
+      {% if u.pk != request.user.pk %}
+      <form method="post" action="{% url 'web:staff-active' u.pk %}" hx-post="{% url 'web:staff-active' u.pk %}" hx-target="#staff-{{ u.pk }}" hx-swap="outerHTML">
+        {% csrf_token %}
+        {% if u.is_active %}<button class="btn small danger" name="active" value="0">{% translate "Deactivate" %}</button>
+        {% else %}<button class="btn small" name="active" value="1">{% translate "Activate" %}</button>{% endif %}
+      </form>
+      {% endif %}
+    {% endif %}
+  </div></td>
+</tr>

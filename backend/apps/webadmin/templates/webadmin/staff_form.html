@@ -1,0 +1,14 @@
+{% extends "webadmin/base.html" %}{% load i18n %}
+{% block title %}{% if is_new %}{% translate "Add staff" %}{% else %}{% translate "Edit staff" %}{% endif %}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{% url 'web:staff' %}">← {% translate "Staff" %}</a></p>
+<h1>{% if is_new %}{% translate "Add staff" %}{% else %}{{ target.name }}{% endif %}</h1>
+<form class="card form" method="post" novalidate>
+  {% csrf_token %}
+  {% for field in form %}{% include "webadmin/_field.html" %}{% endfor %}
+  <div class="row">
+    <button class="btn primary" type="submit">{% if is_new %}{% translate "Add" %}{% else %}{% translate "Save" %}{% endif %}</button>
+    <a class="btn" href="{% url 'web:staff' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

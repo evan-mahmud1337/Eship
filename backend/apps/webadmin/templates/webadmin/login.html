@@ -1,0 +1,22 @@
+{% extends "webadmin/base.html" %}{% load i18n %}
+{% block title %}{% translate "Log in" %}{% endblock %}
+{% block shell %}
+<main class="login">
+  <div class="login-card">
+    <div class="login-head">
+      <h1>{% translate "Office panel" %}</h1>
+      {% include "webadmin/_language.html" %}
+    </div>
+    <p class="muted">{% translate "For owners and admins. SRs use the mobile app." %}</p>
+    {% include "webadmin/_messages.html" %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="msg error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+      {% include "webadmin/_field.html" with field=form.username %}
+      {% include "webadmin/_field.html" with field=form.password %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn primary wide" type="submit">{% translate "Log in" %}</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

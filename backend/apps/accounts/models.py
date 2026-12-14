@@ -82,5 +82,10 @@ class User(AbstractBaseUser, PermissionsMixin):
         self.phone = normalize_bd_phone(self.phone)
 
     @property
+    def phone_local(self) -> str:
+        """+8801712345678 → 01712345678, the way people write it."""
+        return "0" + self.phone[4:] if self.phone.startswith("+880") else self.phone
+
+    @property
     def is_management(self) -> bool:
         return self.role in MANAGEMENT_ROLES

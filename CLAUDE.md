@@ -112,5 +112,7 @@ An admin sets up his principals, products, prices, outlets and routes, and assig
 - **Build in vertical slices, in the order of `docs/BUILD_PLAN.md`.** A slice is done only when its backend (models, API, permissions, tests), its web admin screens and its Flutter screens all work together and its "done when" demo passes. Don't start the next slice before then, and don't build ahead in one layer.
 - One branch / PR per slice. Tick the slice off in `docs/BUILD_PLAN.md` in the same PR.
 - New tenant data models subclass `TenantScopedModel`; never query them with `all_tenants` in API views.
+- Every web-admin view uses `@management_view` (`apps/webadmin/decorators.py`). Business rules shared by the API and the web admin live in an app's `services.py`, not in a view, serializer or form.
+- Each slice adds its Bengali strings: Django `locale/bn/LC_MESSAGES/django.po` (commit the `.mo`), Flutter `mobile/lib/l10n/app_bn.arb` + `app_en.arb`.
 - Seed data for testing: one tenant, 2 principals, ~20 products, 10 outlets, 2 routes, 1 SR.
 - **Tests on ledger math and sync idempotency are non-negotiable.**

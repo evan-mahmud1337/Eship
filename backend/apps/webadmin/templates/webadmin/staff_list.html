@@ -1,0 +1,18 @@
+{% extends "webadmin/base.html" %}{% load i18n %}
+{% block title %}{% translate "Staff" %}{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>{% translate "Staff" %}</h1>
+  <a class="btn primary" href="{% url 'web:staff-new' %}">{% translate "Add staff" %}</a>
+</div>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Mobile number" %}</th><th>{% translate "Role" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}{% include "webadmin/_staff_row.html" %}{% empty %}
+    <tr><td colspan="5" class="muted">{% translate "No staff yet." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

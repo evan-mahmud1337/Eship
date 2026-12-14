@@ -5,7 +5,8 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import Role, User
+from . import services
+from .models import User
 from .phone import normalize_bd_phone
 
 
@@ -57,20 +58,23 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "updated_at"]
 
     def validate_phone(self, value):
-        phone = _phone_or_error(value)
-        qs = User.objects.filter(phone=phone)  # global: one phone = one login
-        if self.instance:
-            qs = qs.exclude(pk=self.instance.pk)
-        if qs.exists():
-            raise serializers.ValidationError(_("This mobile number is already registered."))
-        return phone
+        try:
+            return services.clean_staff_phone(value, exclude_pk=getattr(self.instance, "pk", None))
+        except DjangoValidationError as e:
+            raise serializers.ValidationError(e.messages)
 
-    def validate_role(self, value):
-        request = self.context["request"]
-        # Only the owner may create or promote another owner.
-        if value == Role.OWNER and request.user.role != Role.OWNER:
-            raise serializers.ValidationError(_("Only the owner can assign the owner role."))
-        return value
+    def validate(self, attrs):
+        actor = self.context["request"].user
+        try:
+            if self.instance is not None:
+                services.check_can_edit(actor, self.instance)
+                if "is_active" in attrs:
+                    services.check_set_active(actor, self.instance, attrs["is_active"])
+            if "role" in attrs:
+                services.check_role_change(actor, self.instance, attrs["role"])
+        except DjangoValidationError as e:
+            raise serializers.ValidationError(e.messages)
+        return attrs
 
     def validate_password(self, value):
         try:

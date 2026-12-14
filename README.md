@@ -12,7 +12,11 @@ docs/      Build plan
 
 See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the slice-by-slice build order.
 
-## Status: Phase 0 (foundations)
+## Status
+
+Phase 0 (foundations) and slice **S1 (login and role home)** are done. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
+
+### What exists
 
 - `Tenant` and a custom `User` with phone login (BD numbers normalised to `+8801XXXXXXXXX`, Bengali digits accepted) and roles `OWNER / ADMIN / SR / DELIVERY / ACCOUNTANT`.
 - JWT auth. Login returns the user's tenant and role, so the app knows which panel to open.
@@ -55,6 +59,25 @@ See [deploy/cpanel.md](deploy/cpanel.md).
 | GET | `/api/me/` | any tenant user |
 | GET/POST/PATCH | `/api/users/` | OWNER, ADMIN |
 | GET | `/api/health/` | anyone |
+
+## Web admin (office panel)
+
+Django templates + HTMX in `backend/apps/webadmin`, served at the site root. Only OWNER and ADMIN can log in; SR, DELIVERY and ACCOUNTANT users and platform staff are refused. It is Bengali by default, whatever the browser's language, and has a switch to English.
+
+| Path | Page |
+|---|---|
+| `/login/` | Login with mobile number + password |
+| `/` | Home: active staff and SR counts |
+| `/staff/` | Staff list; activate/deactivate in place (HTMX) |
+| `/staff/new/`, `/staff/<id>/edit/` | Add or edit staff |
+
+Every web-admin view must use `@management_view`, and a test fails if one doesn't. The decorator checks the role and tenant on every request and runs the view inside the tenant context. The staff rules live in `apps/accounts/services.py` and are shared with the API:
+- only the owner can create or edit an owner;
+- nobody can change their own role or deactivate themselves.
+
+## Mobile app
+
+See [mobile/README.md](mobile/README.md).
 
 ## Multi-tenancy: how it works
 
