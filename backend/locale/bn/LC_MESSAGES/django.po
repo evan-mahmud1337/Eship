@@ -1,0 +1,114 @@
+# Bengali translations for the Distributor DMS API.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: distributor-dms\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 19:26+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/authentication.py:19
+msgid "This account cannot use the app."
+msgstr "এই অ্যাকাউন্ট দিয়ে অ্যাপ ব্যবহার করা যাবে না।"
+
+#: apps/accounts/authentication.py:21
+msgid "This distributor account is disabled."
+msgstr "এই পরিবেশকের অ্যাকাউন্ট বন্ধ আছে।"
+
+#: apps/accounts/authentication.py:24
+msgid "Session expired. Please log in again."
+msgstr "সেশন শেষ হয়েছে। আবার লগইন করুন।"
+
+#: apps/accounts/models.py:12
+msgid "Owner"
+msgstr "মালিক"
+
+#: apps/accounts/models.py:13
+msgid "Admin"
+msgstr "অ্যাডমিন"
+
+#: apps/accounts/models.py:14
+msgid "SR"
+msgstr "এসআর"
+
+#: apps/accounts/models.py:15
+msgid "Delivery"
+msgstr "ডেলিভারি"
+
+#: apps/accounts/models.py:16
+msgid "Accountant"
+msgstr "হিসাবরক্ষক"
+
+#: apps/accounts/models.py:32
+msgid "A user must belong to a distributor."
+msgstr "ব্যবহারকারীকে অবশ্যই কোনো পরিবেশকের অধীনে থাকতে হবে।"
+
+#: apps/accounts/models.py:46
+msgid "mobile number"
+msgstr "মোবাইল নম্বর"
+
+#: apps/accounts/models.py:47 apps/tenancy/models.py:10
+msgid "name"
+msgstr "নাম"
+
+#: apps/accounts/models.py:52
+msgid "role"
+msgstr "ভূমিকা"
+
+#: apps/accounts/models.py:53 apps/tenancy/models.py:11
+msgid "active"
+msgstr "সক্রিয়"
+
+#: apps/accounts/models.py:65
+msgid "user"
+msgstr "ব্যবহারকারী"
+
+#: apps/accounts/models.py:66
+msgid "users"
+msgstr "ব্যবহারকারীগণ"
+
+#: apps/accounts/phone.py:14 apps/accounts/phone.py:21
+msgid "Enter a valid mobile number."
+msgstr "সঠিক মোবাইল নম্বর দিন।"
+
+#: apps/accounts/serializers.py:27
+msgid "Incorrect mobile number or password."
+msgstr "মোবাইল নম্বর বা পাসওয়ার্ড ভুল।"
+
+#: apps/accounts/serializers.py:65
+msgid "This mobile number is already registered."
+msgstr "এই মোবাইল নম্বরটি আগেই নিবন্ধিত।"
+
+#: apps/accounts/serializers.py:72
+msgid "Only the owner can assign the owner role."
+msgstr "শুধু মালিকই অন্য কাউকে মালিকের ভূমিকা দিতে পারেন।"
+
+#: apps/accounts/serializers.py:84
+msgid "This field is required."
+msgstr "এই তথ্যটি দিতে হবে।"
+
+#: apps/tenancy/models.py:16
+msgid "distributor"
+msgstr "পরিবেশক"
+
+#: apps/tenancy/models.py:17
+msgid "distributors"
+msgstr "পরিবেশকগণ"
+
+#: config/settings.py:86
+msgid "Bengali"
+msgstr "বাংলা"
+
+#: config/settings.py:86
+msgid "English"
+msgstr "ইংরেজি"
