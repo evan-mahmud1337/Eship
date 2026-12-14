@@ -24,11 +24,18 @@ Everything Sokrio/SalesLead already do well (routes, offline orders, GPS check-i
 One Flutter app. Login resolves **TENANT + ROLE**; role decides which panel opens. A one-man distributor with no SR just logs in as OWNER and books his own orders.
 
 ## Architecture
-- **Backend API:** Django + Django REST Framework + PostgreSQL. (Batteries-included admin, ORM, auth and REST — ideal for a ledger-heavy DMS. FastAPI is an acceptable swap if preferred; keep the data model identical.)
+- **Backend API:** Django + Django REST Framework + **MySQL** (8.0.11+ or MariaDB 10.5+, `utf8mb4` for Bengali). Driver: `mysqlclient` if the host can build it, otherwise pure-Python PyMySQL (the default in `requirements.txt`).
 - **Mobile:** Flutter. Local DB **Drift (SQLite)**. State: Riverpod (or Bloc). HTTP: Dio. Background location: geolocator + a foreground service.
-- **Web admin:** thin SPA (React/Next) or server-rendered (Django + HTMX) on the same API. Start minimal.
+- **Web admin:** **Django templates + HTMX**, served by the same backend. One deployable app, and no Node build on shared hosting.
 - **Maps:** MapLibre + OpenStreetMap tiles (avoid Google Maps per-load billing at scale).
-- **Deploy:** Docker + Nginx + Gunicorn on a VPS.
+- **Hosting: cPanel shared hosting**, no Docker. The backend runs as a cPanel **Setup Python App** (Phusion Passenger, entry `backend/passenger_wsgi.py`), and **WhiteNoise** serves static files. Config comes from environment variables set in cPanel. Full steps are in `deploy/cpanel.md`.
+
+### Shared-hosting constraints (design around these)
+- **No long-running processes:** no Celery, Redis, websockets or always-on workers. Scheduled work = `manage.py` commands run by **cPanel Cron Jobs**. "Live" features (SR map) **poll**, they don't push.
+- **Passenger may run several processes and stop idle ones.** Keep no state in memory, and keep requests short. A sync push must finish in one request, so batch on the client.
+- **Python 3.10+** must be offered by the host (Django 5.2 needs it). CI tests on 3.11.
+- **No `gettext` on the server:** commit compiled `.mo` translation files.
+- **Tight disk and CPU:** paginate everything, keep uploads small, and keep heavy reports out of the request path when we get there.
 
 ## Hard rules
 - **Multi-tenant:** every row carries `tenant_id`; every query is tenant-scoped via a base manager/queryset, never per-view. Never leak across tenants.
@@ -87,7 +94,9 @@ One Flutter app. Login resolves **TENANT + ROLE**; role decides which panel open
 - **Master-data edits** (outlet details): server-wins / last-write-wins; SRs mostly read these.
 
 ## Build roadmap
-**Phase 0 — Foundations:** monorepo (`/backend`, `/mobile`, `/web`); Django + DRF + Postgres; `Tenant` + `User` + phone auth (JWT); multi-tenant base manager; role-based permissions; Docker/Nginx/Gunicorn dev setup; seed-data script.
+The phases below say **what**. The **order** is in `docs/BUILD_PLAN.md`: a list of vertical slices, each built end to end (backend, web admin, mobile) before the next starts.
+
+**Phase 0 — Foundations (done):** monorepo (`/backend`, `/mobile`, `/web`); Django + DRF + MySQL; `Tenant` + `User` + phone auth (JWT); multi-tenant base manager; role-based permissions; cPanel/Passenger deploy; seed-data script.
 
 **Phase 1 — MVP (the wedge):** Principals, Products, Prices, Outlets, Routes, RouteAssignment. SR Flutter app (offline): my routes → outlets → book a multi-company order → check in → sync. Admin: receive orders → make per-principal invoice/challan (with Bluetooth thermal print) → record collection. `OutletLedger` (baki) with aging + `CompanyLedger` (dues). **This loop is what beats Sokrio/SalesLead for a multi-company distributor.**
 
@@ -100,6 +109,8 @@ An admin sets up his principals, products, prices, outlets and routes, and assig
 
 ## How we work (for the coding agent)
 - The data model above is the source of truth — propose migrations, don't silently diverge.
-- Small, reviewable PRs per feature slice.
+- **Build in vertical slices, in the order of `docs/BUILD_PLAN.md`.** A slice is done only when its backend (models, API, permissions, tests), its web admin screens and its Flutter screens all work together and its "done when" demo passes. Don't start the next slice before then, and don't build ahead in one layer.
+- One branch / PR per slice. Tick the slice off in `docs/BUILD_PLAN.md` in the same PR.
+- New tenant data models subclass `TenantScopedModel`; never query them with `all_tenants` in API views.
 - Seed data for testing: one tenant, 2 principals, ~20 products, 10 outlets, 2 routes, 1 SR.
 - **Tests on ledger math and sync idempotency are non-negotiable.**

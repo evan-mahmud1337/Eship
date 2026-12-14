@@ -3,11 +3,14 @@
 A mobile-first, multi-principal distribution management system for independent distributors in Bangladesh. Read [CLAUDE.md](CLAUDE.md) first: it holds the product context, the data model and the rules.
 
 ```
-backend/   Django + DRF + PostgreSQL API
-mobile/    Flutter app (SR / delivery / owner), offline-first (Phase 1)
-web/       Thin web admin (Phase 1)
-deploy/    Nginx config
+backend/   Django + DRF + MySQL API (runs as a cPanel Python app)
+mobile/    Flutter app (SR / delivery / owner), offline-first
+web/       Web admin (Django templates + HTMX, served by the same backend)
+deploy/    cPanel deployment guide
+docs/      Build plan
 ```
+
+See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the slice-by-slice build order.
 
 ## Status: Phase 0 (foundations)
 
@@ -17,21 +20,17 @@ deploy/    Nginx config
 - Server-side role permissions, deny by default.
 - Bengali is the default language, and English is available through `Accept-Language: en`.
 - Money helpers (`apps/common/money.py`) store amounts as integer paisa.
-- Docker + Gunicorn + Nginx, CI on GitHub Actions, and a seed command.
+- Deploys to cPanel shared hosting via Passenger (`passenger_wsgi.py`) with WhiteNoise for static files. CI runs on GitHub Actions against MySQL. There is a seed command.
 
-## Run with Docker
+## Run locally
+
+You need Python 3.10+ and MySQL 8 (or MariaDB 10.5+). Create the database:
 
 ```bash
-cp .env.example .env   # then set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
-docker compose up --build
-docker compose exec api python manage.py seed
+mysql -uroot -e "CREATE DATABASE dms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER 'dms'@'localhost' IDENTIFIED BY 'dms'; GRANT ALL ON dms.* TO 'dms'@'localhost'; GRANT ALL ON test_dms.* TO 'dms'@'localhost';"
 ```
 
-The API is served at http://localhost:8080/api/ and the Django admin at http://localhost:8080/admin/.
-
-## Run locally (no Docker)
-
-You need Python 3.13 and PostgreSQL 16 with a `dms` database, user and password. Override with `DATABASE_URL` if yours differ.
+The default connection is `mysql://dms:dms@localhost:3306/dms`. Override it with `DATABASE_URL`.
 
 ```bash
 cd backend
@@ -42,6 +41,10 @@ python manage.py seed          # demo tenant: owner 01700000001, SR 01700000002,
 python manage.py runserver
 pytest
 ```
+
+## Deploy
+
+See [deploy/cpanel.md](deploy/cpanel.md).
 
 ## API (Phase 0)
 
@@ -74,4 +77,4 @@ python manage.py makemessages -l bn --ignore='tests/*'
 python manage.py compilemessages
 ```
 
-Commit the `.mo` files too. The Docker image doesn't compile them, and CI checks that they are up to date.
+Commit the `.mo` files too: shared hosts usually lack `gettext`, so the server can't compile them. CI checks that they are up to date.

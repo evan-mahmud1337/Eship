@@ -10,25 +10,24 @@ jobs:
   test:
     runs-on: ubuntu-latest
     services:
-      postgres:
-        image: postgres:16
+      mysql:
+        image: mysql:8.0
         env:
-          POSTGRES_USER: dms
-          POSTGRES_PASSWORD: dms
-          POSTGRES_DB: dms
-        ports: ["5432:5432"]
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: dms
+        ports: ["3306:3306"]
         options: >-
-          --health-cmd "pg_isready -U dms" --health-interval 5s --health-retries 10
+          --health-cmd "mysqladmin ping -proot" --health-interval 5s --health-retries 20
     defaults:
       run:
         working-directory: backend
     env:
-      DATABASE_URL: postgres://dms:dms@localhost:5432/dms
+      DATABASE_URL: mysql://root:root@127.0.0.1:3306/dms
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.11"  # a version cPanel Python apps commonly offer
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: sudo apt-get update && sudo apt-get install -y gettext
