@@ -1,15 +1,21 @@
 {% extends "webadmin/base.html" %}{% load i18n %}
 {% block title %}{% if is_new %}{% translate "Add company" %}{% else %}{% translate "Edit company" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'web:companies' %}">{% translate "Companies" %}</a><span class="sep">/</span><span>{% if is_new %}{% translate "Add company" %}{% else %}{{ target.name }}{% endif %}</span>{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{% url 'web:companies' %}">← {% translate "Companies" %}</a></p>
-<h1>{% if is_new %}{% translate "Add company" %}{% else %}{{ target.name }}{% endif %}</h1>
+<div class="page-head">
+  <div>
+    <a class="back" href="{% url 'web:companies' %}"><svg class="i"><use href="#i-arrow-left"/></svg>{% translate "Companies" %}</a>
+    <h1>{% if is_new %}{% translate "Add company" %}{% else %}{{ target.name }}{% endif %}</h1>
+  </div>
+</div>
 <form class="card form" method="post" novalidate>
   {% csrf_token %}
+  <div class="card-head"><div><h2>{% translate "Company details" %}</h2><p class="muted">{% translate "Use the name you see on the company's invoices." %}</p></div></div>
   {% for field in form %}{% include "webadmin/_field.html" %}{% endfor %}
-  {% if not is_new and not target.is_active %}<p class="muted">{% translate "This company is inactive. Activate it from the company list." %}</p>{% endif %}
-  <div class="row">
+  {% if not is_new and not target.is_active %}<p class="msg warn"><svg class="i"><use href="#i-alert"/></svg><span>{% translate "This company is inactive. Activate it from the company list." %}</span></p>{% endif %}
+  <div class="form-foot">
+    <a class="btn ghost" href="{% url 'web:companies' %}">{% translate "Cancel" %}</a>
     <button class="btn primary" type="submit">{% if is_new %}{% translate "Add" %}{% else %}{% translate "Save" %}{% endif %}</button>
-    <a class="btn" href="{% url 'web:companies' %}">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

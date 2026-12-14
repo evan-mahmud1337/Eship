@@ -1,12 +1,12 @@
 {% load i18n %}<tr id="company-{{ c.pk }}" class="{% if not c.is_active %}inactive{% endif %}">
-  <td data-l="{% translate 'Company name' %}">{{ c.name }}</td>
-  <td data-l="{% translate 'Status' %}">{% if c.is_active %}<span class="pill on">{% translate "Active" %}</span>{% else %}<span class="pill off">{% translate "Inactive" %}</span>{% endif %}</td>
+  <td data-l="{% translate 'Company name' %}"><span class="who-cell"><span class="avatar sm square">{{ c.name|slice:":1" }}</span><b class="strong">{{ c.name }}</b></span></td>
+  <td data-l="{% translate 'Status' %}">{% if c.is_active %}<span class="status on">{% translate "Active" %}</span>{% else %}<span class="status off">{% translate "Inactive" %}</span>{% endif %}</td>
   <td><div class="actions">
-    <a class="btn small" href="{% url 'web:company-edit' c.pk %}">{% translate "Edit" %}</a>
+    <a class="btn small ghost" href="{% url 'web:company-edit' c.pk %}"><svg class="i"><use href="#i-edit"/></svg>{% translate "Edit" %}</a>
     <form method="post" action="{% url 'web:company-active' c.pk %}" hx-post="{% url 'web:company-active' c.pk %}" hx-target="#company-{{ c.pk }}" hx-swap="outerHTML">
       {% csrf_token %}
-      {% if c.is_active %}<button class="btn small danger" name="active" value="0">{% translate "Deactivate" %}</button>
-      {% else %}<button class="btn small" name="active" value="1">{% translate "Activate" %}</button>{% endif %}
+      {% if c.is_active %}<button class="btn small ghost danger" name="active" value="0"><svg class="i"><use href="#i-power"/></svg>{% translate "Deactivate" %}</button>
+      {% else %}<button class="btn small ghost" name="active" value="1"><svg class="i"><use href="#i-power"/></svg>{% translate "Activate" %}</button>{% endif %}
     </form>
   </div></td>
 </tr>

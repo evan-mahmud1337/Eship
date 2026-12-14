@@ -1,19 +1,21 @@
 {% extends "webadmin/base.html" %}{% load i18n %}
 {% block title %}{% translate "Companies" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Business" %}</span><span class="sep">/</span><span>{% translate "Companies" %}</span>{% endblock %}
 {% block content %}
-<div class="head">
-  <h1>{% translate "Companies" %}</h1>
-  <a class="btn primary" href="{% url 'web:company-new' %}">{% translate "Add company" %}</a>
+<div class="page-head">
+  <div><h1>{% translate "Companies" %}</h1><p class="muted">{% translate "The companies whose products you sell. Stock and dues are kept separately for each company." %}</p></div>
+  <a class="btn primary" href="{% url 'web:company-new' %}"><svg class="i"><use href="#i-plus"/></svg>{% translate "Add company" %}</a>
 </div>
-<p class="muted">{% translate "The companies whose products you sell. Stock and dues are kept separately for each company." %}</p>
+<div class="card flush">
 <div class="table-wrap">
 <table class="table">
-  <thead><tr><th>{% translate "Company name" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+  <thead><tr><th>{% translate "Company name" %}</th><th>{% translate "Status" %}</th><th><span class="sr-only">{% translate "Actions" %}</span></th></tr></thead>
   <tbody>
   {% for c in companies %}{% include "webadmin/_company_row.html" %}{% empty %}
-    <tr><td colspan="3" class="muted">{% translate "No companies yet. Add the first one." %}</td></tr>
+    <tr><td colspan="3"><div class="empty"><span class="chip teal"><svg class="i"><use href="#i-building"/></svg></span><p>{% translate "No companies yet. Add the first one." %}</p><a class="btn primary small" href="{% url 'web:company-new' %}"><svg class="i"><use href="#i-plus"/></svg>{% translate "Add company" %}</a></div></td></tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
 </div>
 {% endblock %}

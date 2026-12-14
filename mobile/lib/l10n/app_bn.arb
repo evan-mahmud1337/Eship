@@ -15,18 +15,44 @@
   "unknownError": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
   "sessionExpired": "সেশন শেষ হয়েছে। আবার লগইন করুন।",
   "greeting": "স্বাগতম, {name}",
-  "@greeting": {"placeholders": {"name": {"type": "String"}}},
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roleAtTenant": "{role} · {tenant}",
-  "@roleAtTenant": {"placeholders": {"role": {"type": "String"}, "tenant": {"type": "String"}}},
+  "@roleAtTenant": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "tenant": {
+        "type": "String"
+      }
+    }
+  },
   "fieldHomeTitle": "আজকের কাজ",
   "fieldHomeEmpty": "আপনার রুট ও দোকানের তালিকা এখানে দেখা যাবে। অফিস থেকে রুট দেওয়া হলে সিঙ্ক করলেই চলে আসবে।",
   "officeHomeTitle": "ব্যবসার সারসংক্ষেপ",
-  "officeHomeInfo": "স্টাফ, পণ্য ও দোকান অফিস প্যানেল (ওয়েব) থেকে পরিচালনা করুন। বিক্রি, বাকি ও দেনার হিসাব শিগগিরই এখানে দেখা যাবে।",
+  "officeHomeInfo": "স্টাফ, কোম্পানি, পণ্য ও দোকান কম্পিউটারের অফিস প্যানেল থেকে পরিচালনা করুন।",
   "logout": "লগআউট",
   "logoutConfirmTitle": "লগআউট করবেন?",
   "logoutConfirmBody": "আবার ব্যবহার করতে মোবাইল নম্বর ও পাসওয়ার্ড লাগবে।",
   "cancel": "বাতিল",
   "language": "ভাষা",
   "languageName": "বাংলা",
-  "switchLanguage": "English"
+  "switchLanguage": "English",
+  "loginTagline": "আপনার পরিবেশক ব্যবসা, এক জায়গায়",
+  "comingSoon": "শিগগিরই",
+  "fieldEmptyTitle": "এখনো কোনো রুট দেওয়া হয়নি",
+  "toolsTitle": "আপনার কাজ",
+  "toolRoutes": "আমার রুট ও দোকান",
+  "toolOrders": "অর্ডার",
+  "toolCheckIn": "চেক-ইন",
+  "toolCollection": "টাকা আদায়",
+  "toolBaki": "দোকানের বাকি",
+  "toolDues": "কোম্পানির দেনা",
+  "toolStock": "স্টক"
 }

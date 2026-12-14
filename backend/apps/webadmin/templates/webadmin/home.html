@@ -1,21 +1,47 @@
 {% extends "webadmin/base.html" %}{% load i18n %}
 {% block title %}{% translate "Home" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Home" %}</span>{% endblock %}
 {% block content %}
-<h1>{% blocktranslate with name=request.user.name %}Welcome, {{ name }}{% endblocktranslate %}</h1>
-<div class="stats">
-  <a class="stat" href="{% url 'web:companies' %}"><b>{{ company_count }}</b><span>{% translate "Active companies" %}</span></a>
-  <a class="stat" href="{% url 'web:staff' %}"><b>{{ staff_count }}</b><span>{% translate "Active staff" %}</span></a>
-  <a class="stat" href="{% url 'web:staff' %}"><b>{{ sr_count }}</b><span>{% translate "Active SRs" %}</span></a>
+<div class="page-head">
+  <div>
+    <h1>{% blocktranslate with name=request.user.name %}Welcome, {{ name }}{% endblocktranslate %}</h1>
+    <p class="muted">{% now "l, j F Y" %}</p>
+  </div>
 </div>
-{% if company_count == 0 %}
-<div class="callout">
-  <p>{% translate "Start by adding the companies whose products you sell. Stock and dues are kept separately for each company." %}</p>
-  <a class="btn primary" href="{% url 'web:company-new' %}">{% translate "Add company" %}</a>
+
+<div class="tiles">
+  <a class="tile" href="{% url 'web:companies' %}">
+    <span class="chip teal"><svg class="i"><use href="#i-building"/></svg></span>
+    <span class="tile-body"><b>{{ company_count }}</b><span>{% translate "Active companies" %}</span></span>
+  </a>
+  <a class="tile" href="{% url 'web:staff' %}">
+    <span class="chip violet"><svg class="i"><use href="#i-users"/></svg></span>
+    <span class="tile-body"><b>{{ staff_count }}</b><span>{% translate "Active staff" %}</span></span>
+  </a>
+  <a class="tile" href="{% url 'web:staff' %}">
+    <span class="chip amber"><svg class="i"><use href="#i-route"/></svg></span>
+    <span class="tile-body"><b>{{ sr_count }}</b><span>{% translate "Active SRs" %}</span></span>
+  </a>
 </div>
-{% elif sr_count == 0 %}
-<div class="callout">
-  <p>{% translate "Add your first SR so they can log in to the mobile app and book orders." %}</p>
-  <a class="btn primary" href="{% url 'web:staff-new' %}">{% translate "Add staff" %}</a>
-</div>
-{% endif %}
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>{% translate "Get your business ready" %}</h2>
+      <p class="muted">{% blocktranslate with done=steps_done total=steps|length %}{{ done }} of {{ total }} steps done{% endblocktranslate %}</p>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{ steps|length }}" aria-valuenow="{{ steps_done }}"><span style="width:{% widthratio steps_done steps|length 100 %}%"></span></div>
+  </div>
+  <ol class="steps">
+    {% for s in steps %}
+    <li class="step {{ s.state }}">
+      <span class="step-dot">{% if s.state == "done" %}<svg class="i"><use href="#i-check"/></svg>{% else %}<svg class="i"><use href="#{{ s.icon }}"/></svg>{% endif %}</span>
+      <span class="step-text"><b>{{ s.title }}</b><small>{{ s.text }}</small></span>
+      {% if s.state == "todo" %}<a class="btn small primary" href="{{ s.url }}"><svg class="i"><use href="#i-plus"/></svg>{{ s.action }}</a>
+      {% elif s.state == "soon" %}<span class="badge">{% translate "Coming soon" %}</span>
+      {% else %}<a class="btn small ghost" href="{{ s.url }}">{% translate "View" %}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 {% endblock %}

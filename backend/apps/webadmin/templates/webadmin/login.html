@@ -1,22 +1,39 @@
 {% extends "webadmin/base.html" %}{% load i18n %}
 {% block title %}{% translate "Log in" %}{% endblock %}
 {% block shell %}
-<main class="login">
-  <div class="login-card">
-    <div class="login-head">
-      <h1>{% translate "Office panel" %}</h1>
-      {% include "webadmin/_language.html" %}
+<div class="auth">
+  <section class="auth-brand">
+    <div class="brand-mark"><svg class="i"><use href="#i-box"/></svg></div>
+    <h2>{% translate "Your distribution business, in one place" %}</h2>
+    <ul>
+      <li><svg class="i"><use href="#i-building"/></svg>{% translate "Stock and dues kept separately for every company" %}</li>
+      <li><svg class="i"><use href="#i-wallet"/></svg>{% translate "Every shop's baki, with how long it has been due" %}</li>
+      <li><svg class="i"><use href="#i-route"/></svg>{% translate "SRs book orders on their route, even without internet" %}</li>
+    </ul>
+  </section>
+  <section class="auth-form">
+    <div class="auth-top">{% include "webadmin/_language.html" %}</div>
+    <div class="auth-card">
+      <h1>{% translate "Log in" %}</h1>
+      <p class="muted">{% translate "For owners and admins. SRs use the mobile app." %}</p>
+      {% include "webadmin/_messages.html" %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<p class="msg error"><svg class="i"><use href="#i-alert"/></svg><span>{% for e in form.non_field_errors %}{{ e }} {% endfor %}</span></p>{% endif %}
+        <div class="field{% if form.username.errors %} has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          <div class="input-icon"><svg class="i"><use href="#i-phone"/></svg>{{ form.username }}</div>
+          {% for e in form.username.errors %}<small class="err">{{ e }}</small>{% endfor %}
+        </div>
+        <div class="field{% if form.password.errors %} has-error{% endif %}">
+          <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          <div class="input-icon"><svg class="i"><use href="#i-lock"/></svg>{{ form.password }}</div>
+          {% for e in form.password.errors %}<small class="err">{{ e }}</small>{% endfor %}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn primary wide lg" type="submit">{% translate "Log in" %}<svg class="i"><use href="#i-arrow-right"/></svg></button>
+      </form>
     </div>
-    <p class="muted">{% translate "For owners and admins. SRs use the mobile app." %}</p>
-    {% include "webadmin/_messages.html" %}
-    <form method="post" novalidate>
-      {% csrf_token %}
-      {% if form.non_field_errors %}<div class="msg error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
-      {% include "webadmin/_field.html" with field=form.username %}
-      {% include "webadmin/_field.html" with field=form.password %}
-      <input type="hidden" name="next" value="{{ next }}">
-      <button class="btn primary wide" type="submit">{% translate "Log in" %}</button>
-    </form>
-  </div>
-</main>
+  </section>
+</div>
 {% endblock %}

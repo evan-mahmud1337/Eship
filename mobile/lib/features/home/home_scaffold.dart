@@ -2,26 +2,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../ui/theme.dart';
+import '../../ui/widgets.dart';
 import '../auth/auth_controller.dart';
 import '../settings/language_button.dart';
 
-/// Shared frame for every role's home: distributor name, language, logout.
+/// Shared frame for every role's home: a branded header with the user and
+/// distributor, language switch and logout; the role's content below.
 class HomeScaffold extends ConsumerWidget {
-  const HomeScaffold({super.key, required this.title, required this.child});
+  const HomeScaffold({super.key, required this.children});
 
-  final String title;
-  final Widget child;
+  final List<Widget> children;
 
   Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
     final t = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
+        icon: const Icon(Icons.logout_rounded, color: Brand.teal),
         title: Text(t.logoutConfirmTitle),
-        content: Text(t.logoutConfirmBody),
+        content: Text(t.logoutConfirmBody, textAlign: TextAlign.center),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
-          FilledButton(key: const Key('confirm-logout'), onPressed: () => Navigator.pop(c, true), child: Text(t.logout)),
+          FilledButton(
+            key: const Key('confirm-logout'),
+            style: FilledButton.styleFrom(minimumSize: const Size(96, 44)),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(t.logout),
+          ),
         ],
       ),
     );
@@ -34,53 +42,62 @@ class HomeScaffold extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     if (auth is! SignedIn) return const SizedBox.shrink(); // router is moving us to login
     final user = auth.user;
-    final theme = Theme.of(context);
+    final topInset = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(user.tenantName, overflow: TextOverflow.ellipsis),
-        actions: [
-          const LanguageButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: t.logout,
-            icon: const Icon(Icons.logout),
-            onPressed: () => _confirmLogout(context, ref),
+      body: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          Container(
+            padding: EdgeInsets.fromLTRB(20, topInset + 12, 12, 28),
+            decoration: const BoxDecoration(
+              gradient: Brand.headerGradient,
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                const Icon(Icons.storefront_rounded, color: Colors.white70, size: 20),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(user.tenantName,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w500)),
+                ),
+                const LanguageButton(onDark: true),
+                IconButton(
+                  key: const Key('logout'),
+                  tooltip: t.logout,
+                  icon: const Icon(Icons.logout_rounded, color: Colors.white),
+                  onPressed: () => _confirmLogout(context, ref),
+                ),
+              ]),
+              const SizedBox(height: 22),
+              Row(children: [
+                Initials(user.name, size: 54, onDark: true),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(t.greeting(user.name),
+                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700, height: 1.25)),
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                      decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: .16), borderRadius: BorderRadius.circular(99)),
+                      child: Text(user.roleLabel,
+                          style: const TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w600)),
+                    ),
+                  ]),
+                ),
+              ]),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
           ),
         ],
       ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Text(t.greeting(user.name), style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 4),
-            Text(t.roleAtTenant(user.roleLabel, user.tenantName), style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 24),
-            Text(title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            child,
-          ],
-        ),
-      ),
     );
   }
-}
-
-class InfoCard extends StatelessWidget {
-  const InfoCard({super.key, required this.icon, required this.text});
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(child: Text(text)),
-          ]),
-        ),
-      );
 }

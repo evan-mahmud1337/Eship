@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: distributor-dms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 20:02+0600\n"
+"POT-Creation-Date: 2026-12-14 20:32+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -158,7 +158,7 @@ msgstr "অফিস প্যানেলে আপনার আর প্র�
 
 #: apps/webadmin/forms.py:14 apps/webadmin/forms.py:34
 #: apps/webadmin/templates/webadmin/_staff_row.html:3
-#: apps/webadmin/templates/webadmin/staff_list.html:10
+#: apps/webadmin/templates/webadmin/staff_list.html:12
 msgid "Mobile number"
 msgstr "মোবাইল নম্বর"
 
@@ -175,12 +175,12 @@ msgid "SRs and delivery staff use the mobile app, not the office panel."
 msgstr "এসআর ও ডেলিভারি কর্মীরা অফিস প্যানেল নয়, মোবাইল অ্যাপ ব্যবহার করবেন।"
 
 #: apps/webadmin/forms.py:33 apps/webadmin/templates/webadmin/_staff_row.html:2
-#: apps/webadmin/templates/webadmin/staff_list.html:10
+#: apps/webadmin/templates/webadmin/staff_list.html:12
 msgid "Name"
 msgstr "নাম"
 
 #: apps/webadmin/forms.py:36 apps/webadmin/templates/webadmin/_staff_row.html:4
-#: apps/webadmin/templates/webadmin/staff_list.html:10
+#: apps/webadmin/templates/webadmin/staff_list.html:12
 msgid "Role"
 msgstr "ভূমিকা"
 
@@ -194,14 +194,14 @@ msgstr "বর্তমান পাসওয়ার্ড রাখতে খ
 
 #: apps/webadmin/forms.py:83
 #: apps/webadmin/templates/webadmin/_company_row.html:2
-#: apps/webadmin/templates/webadmin/company_list.html:11
+#: apps/webadmin/templates/webadmin/company_list.html:12
 msgid "Company name"
 msgstr "কোম্পানির নাম"
 
 #: apps/webadmin/templates/webadmin/_company_row.html:3
 #: apps/webadmin/templates/webadmin/_staff_row.html:5
-#: apps/webadmin/templates/webadmin/company_list.html:11
-#: apps/webadmin/templates/webadmin/staff_list.html:10
+#: apps/webadmin/templates/webadmin/company_list.html:12
+#: apps/webadmin/templates/webadmin/staff_list.html:12
 msgid "Status"
 msgstr "অবস্থা"
 
@@ -235,7 +235,7 @@ msgid "you"
 msgstr "আপনি"
 
 #: apps/webadmin/templates/webadmin/base.html:7
-#: apps/webadmin/templates/webadmin/login.html:7
+#: apps/webadmin/templates/webadmin/base.html:18
 msgid "Office panel"
 msgstr "অফিস প্যানেল"
 
@@ -243,33 +243,54 @@ msgstr "অফিস প্যানেল"
 msgid "Distributor DMS"
 msgstr "পরিবেশক ডিএমএস"
 
-#: apps/webadmin/templates/webadmin/base.html:18
+#: apps/webadmin/templates/webadmin/base.html:21
+#: apps/webadmin/templates/webadmin/company_list.html:3
+msgid "Business"
+msgstr "ব্যবসা"
+
+#: apps/webadmin/templates/webadmin/base.html:22
 #: apps/webadmin/templates/webadmin/home.html:2
+#: apps/webadmin/templates/webadmin/home.html:3
 msgid "Home"
 msgstr "হোম"
 
-#: apps/webadmin/templates/webadmin/base.html:19
-#: apps/webadmin/templates/webadmin/company_form.html:4
+#: apps/webadmin/templates/webadmin/base.html:23
+#: apps/webadmin/templates/webadmin/company_form.html:3
+#: apps/webadmin/templates/webadmin/company_form.html:7
 #: apps/webadmin/templates/webadmin/company_list.html:2
-#: apps/webadmin/templates/webadmin/company_list.html:5
+#: apps/webadmin/templates/webadmin/company_list.html:3
+#: apps/webadmin/templates/webadmin/company_list.html:6
 msgid "Companies"
 msgstr "কোম্পানি"
 
-#: apps/webadmin/templates/webadmin/base.html:20
-#: apps/webadmin/templates/webadmin/staff_form.html:4
+#: apps/webadmin/templates/webadmin/base.html:24
+#: apps/webadmin/templates/webadmin/staff_list.html:3
+msgid "Team"
+msgstr "টিম"
+
+#: apps/webadmin/templates/webadmin/base.html:25
+#: apps/webadmin/templates/webadmin/staff_form.html:3
+#: apps/webadmin/templates/webadmin/staff_form.html:7
 #: apps/webadmin/templates/webadmin/staff_list.html:2
-#: apps/webadmin/templates/webadmin/staff_list.html:5
+#: apps/webadmin/templates/webadmin/staff_list.html:3
+#: apps/webadmin/templates/webadmin/staff_list.html:6
 msgid "Staff"
 msgstr "স্টাফ"
 
-#: apps/webadmin/templates/webadmin/base.html:25
+#: apps/webadmin/templates/webadmin/base.html:31
 msgid "Log out"
 msgstr "লগআউট"
 
+#: apps/webadmin/templates/webadmin/base.html:38
+msgid "Menu"
+msgstr "মেনু"
+
 #: apps/webadmin/templates/webadmin/company_form.html:2
-#: apps/webadmin/templates/webadmin/company_form.html:5
-#: apps/webadmin/templates/webadmin/company_list.html:6
-#: apps/webadmin/templates/webadmin/home.html:13
+#: apps/webadmin/templates/webadmin/company_form.html:3
+#: apps/webadmin/templates/webadmin/company_form.html:8
+#: apps/webadmin/templates/webadmin/company_list.html:7
+#: apps/webadmin/templates/webadmin/company_list.html:15
+#: apps/webadmin/views.py:38
 msgid "Add company"
 msgstr "কোম্পানি যোগ করুন"
 
@@ -277,100 +298,184 @@ msgstr "কোম্পানি যোগ করুন"
 msgid "Edit company"
 msgstr "কোম্পানি সম্পাদনা"
 
-#: apps/webadmin/templates/webadmin/company_form.html:9
+#: apps/webadmin/templates/webadmin/company_form.html:13
+
+msgid "Company details"
+msgstr "কোম্পানির তথ্য"
+
+#: apps/webadmin/templates/webadmin/company_form.html:13
+msgid "Use the name you see on the company's invoices."
+msgstr "কোম্পানির চালানে যে নাম থাকে সেটাই লিখুন।"
+
+#: apps/webadmin/templates/webadmin/company_form.html:15
 msgid "This company is inactive. Activate it from the company list."
 msgstr "এই কোম্পানিটি নিষ্ক্রিয়। কোম্পানির তালিকা থেকে চালু করুন।"
 
-#: apps/webadmin/templates/webadmin/company_form.html:11
-#: apps/webadmin/templates/webadmin/staff_form.html:10
-msgid "Add"
-msgstr "যোগ করুন"
-
-#: apps/webadmin/templates/webadmin/company_form.html:11
-#: apps/webadmin/templates/webadmin/staff_form.html:10
-msgid "Save"
-msgstr "সংরক্ষণ"
-
-#: apps/webadmin/templates/webadmin/company_form.html:12
-#: apps/webadmin/templates/webadmin/staff_form.html:11
+#: apps/webadmin/templates/webadmin/company_form.html:17
+#: apps/webadmin/templates/webadmin/staff_form.html:16
 msgid "Cancel"
 msgstr "বাতিল"
 
-#: apps/webadmin/templates/webadmin/company_list.html:8
+#: apps/webadmin/templates/webadmin/company_form.html:18
+#: apps/webadmin/templates/webadmin/staff_form.html:17
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: apps/webadmin/templates/webadmin/company_form.html:18
+#: apps/webadmin/templates/webadmin/staff_form.html:17
+msgid "Save"
+msgstr "সংরক্ষণ"
+
+#: apps/webadmin/templates/webadmin/company_list.html:6
 msgid ""
 "The companies whose products you sell. Stock and dues are kept separately "
 "for each company."
 msgstr ""
 "যেসব কোম্পানির পণ্য আপনি বিক্রি করেন। প্রতিটি কোম্পানির স্টক ও দেনা আলাদা রাখা হয়।"
 
-#: apps/webadmin/templates/webadmin/company_list.html:14
+#: apps/webadmin/templates/webadmin/company_list.html:12
+#: apps/webadmin/templates/webadmin/staff_list.html:12
+
+msgid "Actions"
+msgstr "কাজ"
+
+#: apps/webadmin/templates/webadmin/company_list.html:15
 msgid "No companies yet. Add the first one."
 msgstr "এখনো কোনো কোম্পানি নেই। প্রথমটি যোগ করুন।"
 
-#: apps/webadmin/templates/webadmin/home.html:4
+#: apps/webadmin/templates/webadmin/home.html:7
 #, python-format
 msgid "Welcome, %(name)s"
 msgstr "স্বাগতম, %(name)s"
 
-#: apps/webadmin/templates/webadmin/home.html:6
-
+#: apps/webadmin/templates/webadmin/home.html:15
 msgid "Active companies"
 msgstr "সক্রিয় কোম্পানি"
 
-#: apps/webadmin/templates/webadmin/home.html:7
+#: apps/webadmin/templates/webadmin/home.html:19
 msgid "Active staff"
 msgstr "সক্রিয় স্টাফ"
 
-#: apps/webadmin/templates/webadmin/home.html:8
+#: apps/webadmin/templates/webadmin/home.html:23
 msgid "Active SRs"
 msgstr "সক্রিয় এসআর"
 
-#: apps/webadmin/templates/webadmin/home.html:12
-msgid ""
-"Start by adding the companies whose products you sell. Stock and dues are "
-"kept separately for each company."
-msgstr ""
-"যেসব কোম্পানির পণ্য বিক্রি করেন, প্রথমে সেগুলো যোগ করুন। প্রতিটি কোম্পানির স্টক ও "
-"দেনা আলাদা রাখা হয়।"
+#: apps/webadmin/templates/webadmin/home.html:30
+msgid "Get your business ready"
+msgstr "ব্যবসা চালু করার ধাপ"
 
-#: apps/webadmin/templates/webadmin/home.html:17
-msgid "Add your first SR so they can log in to the mobile app and book orders."
-msgstr "প্রথম এসআর যোগ করুন, যাতে তিনি মোবাইল অ্যাপে লগইন করে অর্ডার নিতে পারেন।"
+#: apps/webadmin/templates/webadmin/home.html:31
+#, python-format
+msgid "%(done)s of %(total)s steps done"
+msgstr "%(total)sটি ধাপের %(done)sটি শেষ"
 
-#: apps/webadmin/templates/webadmin/home.html:18
-#: apps/webadmin/templates/webadmin/staff_form.html:2
-#: apps/webadmin/templates/webadmin/staff_form.html:5
-#: apps/webadmin/templates/webadmin/staff_list.html:6
-msgid "Add staff"
-msgstr "স্টাফ যোগ করুন"
+#: apps/webadmin/templates/webadmin/home.html:41
+msgid "Coming soon"
+msgstr "শিগগিরই আসছে"
+
+#: apps/webadmin/templates/webadmin/home.html:42
+msgid "View"
+msgstr "দেখুন"
 
 #: apps/webadmin/templates/webadmin/login.html:2
-#: apps/webadmin/templates/webadmin/login.html:18
+#: apps/webadmin/templates/webadmin/login.html:17
+#: apps/webadmin/templates/webadmin/login.html:34
 msgid "Log in"
 msgstr "লগইন"
 
+#: apps/webadmin/templates/webadmin/login.html:7
+msgid "Your distribution business, in one place"
+msgstr "আপনার পরিবেশক ব্যবসা, এক জায়গায়"
+
+#: apps/webadmin/templates/webadmin/login.html:9
+
+msgid "Stock and dues kept separately for every company"
+msgstr "প্রতিটি কোম্পানির স্টক ও দেনা আলাদা হিসাবে"
+
 #: apps/webadmin/templates/webadmin/login.html:10
+msgid "Every shop's baki, with how long it has been due"
+msgstr "প্রতিটি দোকানের বাকি, কতদিনের পুরনো তা সহ"
+
+#: apps/webadmin/templates/webadmin/login.html:11
+msgid "SRs book orders on their route, even without internet"
+msgstr "এসআর রুটে অর্ডার নেবেন, ইন্টারনেট ছাড়াও"
+
+#: apps/webadmin/templates/webadmin/login.html:18
 msgid "For owners and admins. SRs use the mobile app."
 msgstr "মালিক ও অ্যাডমিনদের জন্য। এসআর-রা মোবাইল অ্যাপ ব্যবহার করবেন।"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:2
+#: apps/webadmin/templates/webadmin/staff_form.html:3
+#: apps/webadmin/templates/webadmin/staff_form.html:8
+#: apps/webadmin/templates/webadmin/staff_list.html:7 apps/webadmin/views.py:43
+msgid "Add staff"
+msgstr "স্টাফ যোগ করুন"
 
 #: apps/webadmin/templates/webadmin/staff_form.html:2
 msgid "Edit staff"
 msgstr "স্টাফ সম্পাদনা"
 
-#: apps/webadmin/templates/webadmin/staff_list.html:13
+#: apps/webadmin/templates/webadmin/staff_form.html:13
+msgid "Login details"
+msgstr "লগইনের তথ্য"
+
+#: apps/webadmin/templates/webadmin/staff_form.html:13
+
+msgid "They log in with this mobile number and password."
+msgstr "এই মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে তারা লগইন করবেন।"
+
+#: apps/webadmin/templates/webadmin/staff_list.html:6
+msgid "People who can log in: SRs and delivery staff on the app, admins here."
+msgstr "যারা লগইন করতে পারেন: এসআর ও ডেলিভারি কর্মীরা অ্যাপে, অ্যাডমিনরা এখানে।"
+
+#: apps/webadmin/templates/webadmin/staff_list.html:15
 msgid "No staff yet."
 msgstr "এখনো কোনো স্টাফ নেই।"
 
-#: apps/webadmin/views.py:45
+#: apps/webadmin/views.py:36
+
+msgid "Add your companies"
+msgstr "কোম্পানি যোগ করুন"
+
+#: apps/webadmin/views.py:36
+msgid "The companies whose products you sell."
+msgstr "যেসব কোম্পানির পণ্য আপনি বিক্রি করেন।"
+
+#: apps/webadmin/views.py:39
+msgid "Add products and prices"
+msgstr "পণ্য ও দাম যোগ করুন"
+
+#: apps/webadmin/views.py:39
+msgid "Each company's products with their current price."
+msgstr "প্রতিটি কোম্পানির পণ্য ও বর্তমান দাম।"
+
+#: apps/webadmin/views.py:40
+msgid "Add routes and shops"
+msgstr "রুট ও দোকান যোগ করুন"
+
+#: apps/webadmin/views.py:40
+msgid "Your beats, and the shops on each one."
+msgstr "আপনার বিট এবং প্রতিটি বিটের দোকান।"
+
+#: apps/webadmin/views.py:41
+
+msgid "Add an SR"
+msgstr "এসআর যোগ করুন"
+
+#: apps/webadmin/views.py:41
+msgid "They book orders on the mobile app, even offline."
+msgstr "তারা মোবাইল অ্যাপে অর্ডার নেবেন, ইন্টারনেট ছাড়াও।"
+
+#: apps/webadmin/views.py:66
 #, python-format
 msgid "%(name)s has been added. They can now log in with their mobile number."
 msgstr "%(name)s যোগ হয়েছেন। এখন তিনি মোবাইল নম্বর দিয়ে লগইন করতে পারবেন।"
 
-#: apps/webadmin/views.py:62 apps/webadmin/views.py:112
+#: apps/webadmin/views.py:83 apps/webadmin/views.py:133
 msgid "Changes saved."
 msgstr "পরিবর্তন সংরক্ষিত হয়েছে।"
 
-#: apps/webadmin/views.py:101
+#: apps/webadmin/views.py:122
 #, python-format
 msgid "%(name)s has been added."
 msgstr "%(name)s যোগ হয়েছে।"
@@ -382,3 +487,15 @@ msgstr "বাংলা"
 #: config/settings.py:101
 msgid "English"
 msgstr "ইংরেজি"
+
+#~ msgid ""
+#~ "Start by adding the companies whose products you sell. Stock and dues are "
+#~ "kept separately for each company."
+#~ msgstr ""
+#~ "যেসব কোম্পানির পণ্য বিক্রি করেন, প্রথমে সেগুলো যোগ করুন। প্রতিটি কোম্পানির স্টক ও "
+#~ "দেনা আলাদা রাখা হয়।"
+
+#~ msgid ""
+#~ "Add your first SR so they can log in to the mobile app and book orders."
+#~ msgstr ""
+#~ "প্রথম এসআর যোগ করুন, যাতে তিনি মোবাইল অ্যাপে লগইন করে অর্ডার নিতে পারেন।"

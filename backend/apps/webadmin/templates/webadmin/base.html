@@ -5,30 +5,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% translate "Office panel" %}{% endblock %} · {{ request.user.tenant.name|default:_("Distributor DMS") }}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'webadmin/app.css' %}">
 <script src="{% static 'webadmin/htmx.min.js' %}" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+{% include "webadmin/_icons.html" %}
 {% block shell %}
-<header class="top">
-  <a class="brand" href="{% url 'web:home' %}">{{ request.user.tenant.name }}</a>
-  <nav class="nav">
-    <a href="{% url 'web:home' %}" {% if nav == "home" %}aria-current="page"{% endif %}>{% translate "Home" %}</a>
-    <a href="{% url 'web:companies' %}" {% if nav == "companies" %}aria-current="page"{% endif %}>{% translate "Companies" %}</a>
-    <a href="{% url 'web:staff' %}" {% if nav == "staff" %}aria-current="page"{% endif %}>{% translate "Staff" %}</a>
-  </nav>
-  <div class="me">
-    {% include "webadmin/_language.html" %}
-    <span class="who">{{ request.user.name }} · {{ request.user.get_role_display }}</span>
-    <form method="post" action="{% url 'web:logout' %}">{% csrf_token %}<button class="link">{% translate "Log out" %}</button></form>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="org" href="{% url 'web:home' %}">
+      <span class="org-mark">{{ request.user.tenant.name|slice:":1" }}</span>
+      <span class="org-text"><b>{{ request.user.tenant.name }}</b><small>{% translate "Office panel" %}</small></span>
+    </a>
+    <nav class="side-nav">
+      <p class="nav-h">{% translate "Business" %}</p>
+      <a href="{% url 'web:home' %}" {% if nav == "home" %}aria-current="page"{% endif %}><svg class="i"><use href="#i-home"/></svg>{% translate "Home" %}</a>
+      <a href="{% url 'web:companies' %}" {% if nav == "companies" %}aria-current="page"{% endif %}><svg class="i"><use href="#i-building"/></svg>{% translate "Companies" %}</a>
+      <p class="nav-h">{% translate "Team" %}</p>
+      <a href="{% url 'web:staff' %}" {% if nav == "staff" %}aria-current="page"{% endif %}><svg class="i"><use href="#i-users"/></svg>{% translate "Staff" %}</a>
+    </nav>
+    <div class="side-foot">
+      <span class="avatar">{{ request.user.name|slice:":1" }}</span>
+      <span class="who"><b>{{ request.user.name }}</b><small>{{ request.user.get_role_display }}</small></span>
+      <form method="post" action="{% url 'web:logout' %}">{% csrf_token %}
+        <button class="icon-btn" title="{% translate 'Log out' %}" aria-label="{% translate 'Log out' %}"><svg class="i"><use href="#i-logout"/></svg></button>
+      </form>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="bar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="{% translate 'Menu' %}" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="crumbs">{% block crumbs %}{% endblock %}</div>
+      {% include "webadmin/_language.html" %}
+    </header>
+    <main class="content">
+      {% include "webadmin/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
   </div>
-</header>
-<main class="page">
-  {% include "webadmin/_messages.html" %}
-  {% block content %}{% endblock %}
-</main>
+</div>
+<script>
+{
+  const b = document.body, btn = document.getElementById("menu-btn");
+  const set = open => { b.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => set(!b.classList.contains("nav-open")));
+  document.getElementById("scrim").addEventListener("click", () => set(false));
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+}
+</script>
 {% endblock %}
 </body>
 </html>

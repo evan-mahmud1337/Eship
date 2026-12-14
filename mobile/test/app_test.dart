@@ -27,6 +27,10 @@ class Harness {
   late final SessionStore sessions;
 
   Future<void> pump(WidgetTester tester) async {
+    // A typical Android phone: 360 x 780 logical pixels.
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(ProviderScope(
       overrides: [
         keyValueStoreProvider.overrideWithValue(kv),
@@ -43,7 +47,13 @@ class Harness {
 Future<void> logIn(WidgetTester tester, String phone, String password) async {
   await tester.enterText(find.byKey(const Key('phone')), phone);
   await tester.enterText(find.byKey(const Key('password')), password);
-  await tester.tap(find.byKey(const Key('login-button')));
+  await tapVisible(tester, const Key('login-button'));
+}
+
+Future<void> tapVisible(WidgetTester tester, Key key) async {
+  await tester.ensureVisible(find.byKey(key));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(key));
   await tester.pumpAndSettle();
 }
 
@@ -57,8 +67,7 @@ void main() {
   testWidgets('empty fields are validated locally without calling the server', (tester) async {
     final h = Harness();
     await h.pump(tester);
-    await tester.tap(find.byKey(const Key('login-button')));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, const Key('login-button'));
     expect(find.text('মোবাইল নম্বর দিন'), findsOneWidget);
     expect(find.text('পাসওয়ার্ড দিন'), findsOneWidget);
     expect(h.api.requests, isEmpty);

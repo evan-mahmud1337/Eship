@@ -3,6 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.core.exceptions import ValidationError
 from django.http import HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from apps.accounts import services
@@ -23,11 +24,31 @@ class LoginView(auth_views.LoginView):
 @management_view
 def home(request):
     staff = User.tenant_objects.filter(is_active=True)
+    company_count = Principal.objects.filter(is_active=True).count()
+    sr_count = staff.filter(role=Role.SR).count()
+
+    def step(icon, title, text, done=None, url=None, action=None):
+        state = "soon" if done is None else ("done" if done else "todo")
+        return {"icon": icon, "title": title, "text": text, "state": state, "url": url, "action": action}
+
+    # Set-up checklist; steps from later slices show as "coming soon" until they exist.
+    steps = [
+        step("i-building", _("Add your companies"), _("The companies whose products you sell."),
+             done=company_count > 0, url=reverse("web:company-new" if not company_count else "web:companies"),
+             action=_("Add company")),
+        step("i-box", _("Add products and prices"), _("Each company's products with their current price.")),
+        step("i-store", _("Add routes and shops"), _("Your beats, and the shops on each one.")),
+        step("i-users", _("Add an SR"), _("They book orders on the mobile app, even offline."),
+             done=sr_count > 0, url=reverse("web:staff-new" if not sr_count else "web:staff"),
+             action=_("Add staff")),
+    ]
     return render(request, "webadmin/home.html", {
         "nav": "home",
         "staff_count": staff.count(),
-        "sr_count": staff.filter(role=Role.SR).count(),
-        "company_count": Principal.objects.filter(is_active=True).count(),
+        "sr_count": sr_count,
+        "company_count": company_count,
+        "steps": steps,
+        "steps_done": sum(s["state"] == "done" for s in steps),
     })
 
 

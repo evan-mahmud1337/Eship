@@ -1,14 +1,20 @@
 {% extends "webadmin/base.html" %}{% load i18n %}
 {% block title %}{% if is_new %}{% translate "Add staff" %}{% else %}{% translate "Edit staff" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'web:staff' %}">{% translate "Staff" %}</a><span class="sep">/</span><span>{% if is_new %}{% translate "Add staff" %}{% else %}{{ target.name }}{% endif %}</span>{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{% url 'web:staff' %}">← {% translate "Staff" %}</a></p>
-<h1>{% if is_new %}{% translate "Add staff" %}{% else %}{{ target.name }}{% endif %}</h1>
+<div class="page-head">
+  <div>
+    <a class="back" href="{% url 'web:staff' %}"><svg class="i"><use href="#i-arrow-left"/></svg>{% translate "Staff" %}</a>
+    <h1>{% if is_new %}{% translate "Add staff" %}{% else %}{{ target.name }}{% endif %}</h1>
+  </div>
+</div>
 <form class="card form" method="post" novalidate>
   {% csrf_token %}
-  {% for field in form %}{% include "webadmin/_field.html" %}{% endfor %}
-  <div class="row">
+  <div class="card-head"><div><h2>{% translate "Login details" %}</h2><p class="muted">{% translate "They log in with this mobile number and password." %}</p></div></div>
+  <div class="grid-2">{% for field in form %}{% include "webadmin/_field.html" %}{% endfor %}</div>
+  <div class="form-foot">
+    <a class="btn ghost" href="{% url 'web:staff' %}">{% translate "Cancel" %}</a>
     <button class="btn primary" type="submit">{% if is_new %}{% translate "Add" %}{% else %}{% translate "Save" %}{% endif %}</button>
-    <a class="btn" href="{% url 'web:staff' %}">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}
